@@ -170,6 +170,11 @@ To test without a speaker, run the app on a recording: `npm run selftest -- --te
 | `scripts/` | `prepare.mjs` (build setup), `set-version.mjs` (release) |
 | `.github/workflows/` | The automatic release build |
 
+### Safety check
+Scanned with VirusTotal:
+- [Quran-Subtitles-Portable.exe](https://www.virustotal.com/gui/file/c57d64d0e3b470f5bdf993be2783163c1e6619cd0adad55d205921177c18692f/detection)
+
+
 ### Making a release
 
 Push a version tag. GitHub builds everything and attaches it to a new release:
