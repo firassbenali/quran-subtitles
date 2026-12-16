@@ -1,0 +1,24 @@
+@font-face{font-family:QuranSubtitles;src:url(app://app/fonts/amiri-quran.woff2)}
+:root{--bg:#f7f5ef;--card:#fff;--ink:#17261f;--soft:#66756d;--main:#14664f;--line:#e3ded0;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#10171a;--card:#1a2326;--ink:#eef3f0;--soft:#9aaba3;--main:#2f9e7b;--line:#2b383b}}
+body{margin:0;padding:16px;background:var(--bg);color:var(--ink);font:13px/1.45 'Segoe UI',system-ui,sans-serif}
+h1{font-size:17px;margin:0}header p,footer{color:var(--soft);margin:2px 0}
+#status{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center;margin:12px 0}
+#ar{font-size:30px;line-height:1.5}#where{font-weight:600}
+.primary{width:100%;padding:13px;border:0;border-radius:14px;background:var(--main);color:#fff;font:600 15px system-ui;cursor:pointer}
+.primary.stop{background:#a33b3b}
+#error{color:#c0392b;margin:8px 0}#error:empty{display:none}
+.field{display:flex;align-items:center;gap:10px;margin-top:12px}
+select{flex:1;padding:7px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.link{border:0;background:none;color:var(--main);cursor:pointer;padding:6px 0;text-decoration:underline}
+details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}summary{cursor:pointer;font-weight:600}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+input[type=range]{width:180px;accent-color:var(--main)}
+input[type=color]{width:30px;height:26px;border:0;padding:0;background:none}
+.swatches{display:flex;gap:7px;margin-left:auto}
+.swatches button{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0;font-size:11px}
+.swatches button[aria-pressed=true]{outline:2px solid var(--main);outline-offset:1px}
+#preview{border-radius:12px;padding:8px;text-align:center;margin-top:10px;line-height:2;font-family:QuranSubtitles,"Traditional Arabic",serif}
+#preview .done{color:var(--a);opacity:.55}#preview .now{color:var(--a);background:color-mix(in srgb,var(--a) 20%,transparent);border-radius:6px}
+#solid{font-size:12px;color:var(--soft);margin:-4px 0 6px}
+footer{font-size:12px;margin-top:12px}

@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.cache/
+# Made by `npm run prepare:assets`
+shared/surahs.json
+extension/engine/
+extension/fonts/
+extension/offscreen.js
+extension/surahs.js
+desktop/engine/
+desktop/fonts/
+desktop/ui/engine.bundle.js
+desktop/ui/surahs.js

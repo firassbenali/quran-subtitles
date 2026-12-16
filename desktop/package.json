@@ -1,0 +1,62 @@
+{
+  "name": "quran-subtitles-desktop",
+  "productName": "Quran Subtitles",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Listens to Quran recitation playing on this computer and shows the words live above every program.",
+  "author": "Quran Subtitles contributors",
+  "license": "MIT",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --publish never",
+    "selftest": "electron scripts/selftest.js --no-sandbox"
+  },
+  "build": {
+    "appId": "app.quran.subtitles",
+    "productName": "Quran Subtitles",
+    "copyright": "MIT License",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "ui/**",
+      "engine/**",
+      "fonts/**",
+      "!**/*.map"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Quran-Subtitles-Setup.exe",
+      "shortcutName": "Quran Subtitles"
+    },
+    "portable": {
+      "artifactName": "Quran-Subtitles-Portable.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.0.12"
+  }
+}

@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><title>Quran Subtitles</title>
+<link rel="stylesheet" href="control.css">
+<header><h1>Quran Subtitles</h1><p>Play a recitation anywhere on this computer, then press Start.</p></header>
+<section id="status"><div id="ar">﷽</div><div id="where">Not listening</div></section>
+<button id="main" class="primary">Start listening</button>
+<p id="error" role="alert"></p>
+<label class="field">Surah
+  <select id="surah"><option value="0">Find it automatically</option></select></label>
+<details open><summary>Change the look</summary>
+  <div id="preview" dir="rtl"><span class="done">ٱلْحَمْدُ</span> <span class="now">لِلَّهِ</span> <span>رَبِّ ٱلْعَـٰلَمِينَ</span> <span>۝٢</span></div>
+  <div class="row">Style<div id="themes" class="swatches"></div></div>
+  <div class="row">Highlight<div id="colors" class="swatches"></div><input type="color" id="active" title="Any color"></div>
+  <label class="row">Text size<input type="range" id="size" min="22" max="72"></label>
+  <label class="row">Background<input type="range" id="opacity" min="0" max="100"></label>
+  <label class="row">Show next verse<input type="checkbox" id="showNext"></label>
+</details>
+<footer>Drag the subtitles to move them. Drag their left or right edge to make them wider. It follows the sound the computer plays.</footer>
+<script src="surahs.js"></script><script src="control.js"></script>

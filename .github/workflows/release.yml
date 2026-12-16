@@ -1,0 +1,87 @@
+name: Release
+
+# Push a tag like v1.0.0 and this builds the Windows installer, the portable app
+# and the browser extension, then publishes them on the Releases page.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:   # lets you test the build from the Actions tab without releasing
+
+permissions:
+  contents: write
+
+jobs:
+  windows-app:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            desktop/package-lock.json
+      - name: Use the version from the tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: node scripts/set-version.mjs "${GITHUB_REF_NAME#v}"
+      - run: npm ci
+      - run: npm run prepare:assets
+      - name: Build the installer and the portable app
+        working-directory: desktop
+        run: |
+          npm ci
+          npm run dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-app
+          path: |
+            desktop/dist/Quran-Subtitles-Setup.exe
+            desktop/dist/Quran-Subtitles-Portable.exe
+          if-no-files-found: error
+
+  extension:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Use the version from the tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: node scripts/set-version.mjs "${GITHUB_REF_NAME#v}"
+      - run: npm ci
+      - run: npm run prepare:assets
+      - name: Zip the extension
+        run: |
+          mkdir release
+          cd extension
+          zip -r ../release/Quran-Subtitles-Extension.zip . -x "src/*"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: extension
+          path: release/Quran-Subtitles-Extension.zip
+          if-no-files-found: error
+
+  publish:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [windows-app, extension]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: files
+          merge-multiple: true
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/release-notes.md
+          path: repo
+      - name: Point the notes at this repository
+        run: sed -i "s#github.com/REPO/#github.com/${GITHUB_REPOSITORY}/#" repo/.github/release-notes.md
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: files/*
+          body_path: repo/.github/release-notes.md
+          generate_release_notes: true   # adds the list of changes under the notes
